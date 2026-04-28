@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Urban Tandoor | Authentic Indian & Chinese Cuisine</title>
+    <meta name="description" content="Savor the best Tandoori and Chinese dishes at The Urban Tandoor, Mohali. Order now for home delivery!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff4d00;
+            --primary-dark: #cc3d00;
+            --secondary: #fdf6f0;
+            --accent: #ffb800;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --white: #ffffff;
+            --bg-card: #ffffff;
+            --bg-body: #fdf6f0;
+            --border: #eee;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --secondary: #1a1a1a;
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-dark: #f5f5f5;
+            --text-light: #aaa;
+            --white: #1e1e1e;
+            --border: #333;
+            --nav-bg: rgba(30, 30, 30, 0.95);
+            --shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .logo-top {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .logo-bottom {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-body);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            background: var(--border);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 5%;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1.2rem;
+            animation: fadeInUp 1s ease;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+            font-weight: 300;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 0, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 0, 0.4);
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.8rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 77, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-item {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .dietary-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--white);
+            padding: 5px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .diet-icon {
+            width: 14px;
+            height: 14px;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .diet-icon::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .veg { color: #2ecc71; border-color: #2ecc71; }
+        .non-veg { color: #e74c3c; border-color: #e74c3c; }
+
+        .special-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            z-index: 10;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .item-content {
+            padding: 1.8rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .item-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            min-height: 3rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            background: var(--secondary);
+            color: var(--primary);
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- Testimonials --- */
+        .testimonials {
+            background: var(--bg-body);
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .testimonial-card {
+            padding: 2.5rem;
+            background: var(--bg-card);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-card i {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.2;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.8rem;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .customer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .customer-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .customer-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        /* --- Reservation Section --- */
+        .reservation {
+            padding: 6rem 5%;
+            background: var(--bg-body);
+        }
+
+        .res-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .res-image {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1550966841-3ee32287676e?auto=format&fit=crop&w=800&q=80') center/cover;
+            min-height: 450px;
+        }
+
+        .res-content {
+            flex: 1.2;
+            padding: 4rem;
+        }
+
+        .res-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            transition: var(--transition);
+            background: var(--bg-body);
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 77, 0, 0.1);
+        }
+
+        /* --- Contact & Hours --- */
+        .contact-info {
+            padding: 6rem 5%;
+            background: var(--bg-body);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.8rem;
+            color: var(--primary);
+        }
+
+        .info-box p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text-dark);
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hours-table td {
+            padding: 1.2rem 0;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 280px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+
+        /* --- Newsletter --- */
+        .newsletter {
+            padding: 6rem 5%;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            margin: 4rem 5%;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(255, 77, 0, 0.2);
+        }
+
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-form {
+            max-width: 650px;
+            margin: 2.5rem auto 0;
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.6rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .news-input {
+            flex: 1;
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .news-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-dark {
+            background: var(--text-dark);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-dark:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* --- Back to Top --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--bg-card);
+            color: var(--primary);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .back-to-top.active {
+            display: flex;
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            padding: 6rem 5%;
+            background: var(--bg-body);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        /* --- Shopping Cart Sidebar --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: var(--bg-card);
+            z-index: 2000;
+            box-shadow: -15px 0 40px rgba(0,0,0,0.15);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+        }
+
+        .cart-overlay.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.8rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.8rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+            align-items: center;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            background: var(--bg-body);
+            border-top: 1px solid var(--border);
+        }
+
+        /* --- Floating Elements --- */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 77, 0, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: var(--text-dark);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--white);
+        }
+
+        /* --- Product Modal --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            max-width: 900px;
+            width: 100%;
+            border-radius: 35px;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+            animation: modalIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+
+        .modal-image {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            min-height: 450px;
+        }
+
+        .modal-details {
+            flex: 1.3;
+            padding: 3.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.8rem;
+            right: 1.8rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            z-index: 10;
+        }
+
+        .allergen-tag {
+            display: inline-block;
+            background: var(--bg-body);
+            color: var(--text-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            margin-right: 0.6rem;
+            margin-top: 0.6rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        /* --- Utility --- */
+        .overlay-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1500;
+            display: none;
+            backdrop-filter: blur(3px);
+        }
+
+        .overlay-bg.active {
+            display: block;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 3.5rem; }
+            .menu-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .res-container { max-width: 95%; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0.7rem 5%; }
+            .logo { font-size: 1.3rem; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 2.5rem;
+                text-align: center;
+                box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+                border-bottom: 1px solid var(--border);
+                gap: 1.8rem;
+                z-index: 2000;
+            }
+
+            .nav-links.active { display: flex; }
+            .mobile-toggle { display: block; font-size: 1.5rem; }
+
+            .hero { height: 80vh; padding: 0 10%; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero p { font-size: 1.05rem; }
+
+            .section-title { margin-bottom: 3rem; }
+            .section-title h2 { font-size: 2.2rem; }
+            .section-title p { font-size: 0.95rem; }
+
+            .category-filters { gap: 0.8rem; margin-bottom: 2.5rem; }
+            .filter-btn { padding: 0.6rem 1.4rem; font-size: 0.9rem; }
+            .search-container { margin-bottom: 2.5rem; }
+
+            .menu-grid { gap: 2rem; }
+            
+            .reservation { padding: 4rem 5%; }
+            .res-container { flex-direction: column; border-radius: 25px; }
+            .res-image { min-height: 250px; }
+            .res-content { padding: 2.5rem 1.5rem; }
+            .res-content h2 { font-size: 2rem; }
+
+            .newsletter { margin: 3rem 4%; padding: 4rem 1.5rem; border-radius: 30px; }
+            .newsletter h2 { font-size: 2.2rem; }
+            .newsletter p { font-size: 1rem; }
+            .news-form { flex-direction: column; background: transparent; padding: 0; border: none; gap: 1rem; }
+            .news-input { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); padding: 1.1rem 1.8rem; text-align: center; }
+
+            .contact-info { padding: 4rem 5%; gap: 3rem; }
+            .info-box h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+            .info-box p { font-size: 1rem; }
+            .hours-table td { padding: 1rem 0; font-size: 0.9rem; }
+            
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .gallery-item { height: 200px; }
+
+            .modal-content { flex-direction: column; max-height: 95vh; overflow-y: auto; }
+            .modal-image { min-height: 250px; }
+            .modal-details { padding: 2rem; }
+            .modal-details h2 { font-size: 1.8rem !important; }
+            
+            .cart-overlay { width: 100%; max-width: 100%; }
+            .floating-cart { bottom: 25px; right: 25px; width: 60px; height: 60px; font-size: 1.5rem; }
+            .back-to-top { bottom: 25px; left: 25px; width: 50px; height: 50px; font-size: 1.1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .res-content { padding: 2rem 1rem; }
+            .section-title h2 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">
+            <span class="logo-top">The Urban</span>
+            <span class="logo-bottom">Tandoor</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero" onclick="toggleMobileNav()">Home</a></li>
+            <li><a href="#about" onclick="toggleMobileNav()">About</a></li>
+            <li><a href="#menu" onclick="toggleMobileNav()">Menu</a></li>
+            <li><a href="#reservations" onclick="toggleMobileNav()">Reservations</a></li>
+            <li><a href="#contact" onclick="toggleMobileNav()">Contact</a></li>
+            <li><a href="javascript:void(0)" onclick="toggleCart()">Cart</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </div>
+            <div class="mobile-toggle" onclick="toggleMobileNav()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div style="margin-bottom: 1.5rem; text-align: center;">
+            <span class="logo-top" style="font-size: 1.2rem; letter-spacing: 8px; opacity: 0.8; color: #eee;">The Urban</span>
+            <h1 class="logo-bottom" style="font-size: clamp(3rem, 10vw, 6rem); margin: 0; line-height: 0.9; color: var(--primary);">TANDOOR</h1>
+        </div>
+        <p style="margin-bottom: 3rem;">Authentic Indian, Chinese & Tandoori Masterpieces. Serving the best flavors in Mohali.</p>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;">
+            <a href="#menu" class="btn-primary">View Menu</a>
+            <a href="tel:+918264004125" class="btn-primary" style="background: var(--text-dark); border: 1px solid rgba(255,255,255,0.2);">Call for Delivery</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about" style="padding: 3rem 5% 8rem; background: var(--bg-card); overflow: hidden;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: center; gap: 5rem;">
+            <div style="animation: fadeInLeft 1s ease;">
+                <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                    <h2 style="font-size: 3rem; margin-bottom: 1rem; font-family: 'Playfair Display', serif;">Our Culinary Journey</h2>
+                    <p style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem;">Authentic. Passionate. Local.</p>
+                </div>
+                <p style="color: var(--text-light); font-size: 1.15rem; margin-bottom: 1.8rem; line-height: 1.9; font-weight: 400;">
+                    Welcome to <strong>The Urban Tandoor</strong>, Mohali's premier destination for authentic Indian, Tandoori, and Chinese flavors. Our journey began with a simple mission: to serve honest, flavorful food that celebrates the rich culinary heritage of India while embracing the bold energy of Chinese street food.
+                </p>
+                <p style="color: var(--text-light); font-size: 1.15rem; margin-bottom: 3rem; line-height: 1.9; font-weight: 400;">
+                    From our slow-cooked Dal Makhani to our signature Honey Chilli Potato, every dish is prepared with handpicked spices and the freshest ingredients.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; background: var(--secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                            <i class="fas fa-utensils" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 1rem;">Fresh Daily</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-light);">Peak flavor only.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; background: var(--secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                            <i class="fas fa-fire-alt" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 700; font-size: 1rem;">Live Tandoor</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-light);">Authentic smoke.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: relative; animation: fadeInRight 1s ease;">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80" alt="Authentic Food" style="width: 100%; border-radius: 40px; box-shadow: var(--shadow); border: 1px solid var(--border);">
+                <div style="position: absolute; bottom: -25px; right: -25px; background: var(--primary); color: white; padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 20px 40px rgba(255,77,0,0.3);">
+                    <span style="font-size: 3rem; font-weight: 900; display: block; line-height: 1;">10+</span>
+                    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Years of Expertise</span>
+                </div>
+            </div>
+        </div>
+    </section>
+        <div class="section-title">
+            <h2>Our Gourmet Menu</h2>
+            <p>Handpicked ingredients, crafted with passion.</p>
+        </div>
+
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('Starters')">Starters</button>
+            <button class="filter-btn" onclick="filterMenu('Main Course')">Main Course</button>
+            <button class="filter-btn" onclick="filterMenu('Breads')">Breads</button>
+            <button class="filter-btn" onclick="filterMenu('Rice & Biryani')">Rice & Biryani</button>
+            <button class="filter-btn" onclick="filterMenu('Beverages')">Beverages</button>
+            <button class="filter-btn" onclick="filterMenu('Thali')">Thali</button>
+        </div>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="menuSearch" placeholder="Search for dishes (e.g. Biryani, Paneer...)" onkeyup="handleSearch()">
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items injected by JS -->
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>What Our Customers Say</h2>
+            <p>Real stories from our happy foodies.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"The Butter Chicken here is absolutely divine. It's the most authentic taste I've found in years. Highly recommended!"</p>
+                <div class="customer-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" class="customer-img">
+                    <div class="customer-name">Priya Sharma</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"Quick delivery and the packaging was great. The Paneer Tikka was still hot and perfectly smoky!"</p>
+                <div class="customer-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="customer-img">
+                    <div class="customer-name">Rahul Verma</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"Excellent value for money. The portions are generous and the flavors are top-notch. My kids love the Choco Lava cake."</p>
+                <div class="customer-info">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" class="customer-img">
+                    <div class="customer-name">Anita Desai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="section-title">
+            <h2>A Visual Feast</h2>
+            <p>Glimpses of our culinary craftsmanship.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=400&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=400&q=80"></div>
+        </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section class="reservation" id="reservations">
+        <div class="section-title">
+            <h2>Book a Table</h2>
+            <p>Skip the wait and secure your spot.</p>
+        </div>
+        <div class="res-container">
+            <div class="res-image"></div>
+            <div class="res-content">
+                <form class="res-form" onsubmit="handleReservation(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Guests</label>
+                        <select required>
+                            <option value="2">2 People</option>
+                            <option value="4">4 People</option>
+                            <option value="6">6 People</option>
+                            <option value="8+">8+ People</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Hours Section -->
+    <section class="contact-info" id="contact">
+        <div class="info-box">
+            <h3>Visit Us</h3>
+            <p><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> Booth N. 26, Tdi City, Sector - 110, Mohali</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-phone" style="color: var(--primary);"></i> +91 82640 04125</p>
+            <p><i class="fas fa-envelope" style="color: var(--primary);"></i> contact@theurbantandoor.com</p>
+            <div class="map-container" style="width: 100%; height: 300px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); margin-top: 2rem; box-shadow: var(--shadow);">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3431.123456789!2d76.6789!3d30.6789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fef95b77c6883%3A0x7d0a0a0a0a0a0a0a!2sTdi%20City%2C%20Sector%20110%2C%20Sahibzada%20Ajit%20Singh%20Nagar%2C%20Punjab!5e0!3m2!1sen!2sin!4v1714320000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+        <div class="info-box">
+            <h3>Opening Hours</h3>
+            <table class="hours-table">
+                <tr><td>Monday - Sunday</td><td>11:00 AM - 11:00 PM</td></tr>
+                <tr><td>Free Home Delivery</td><td>Available 24/7</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <h2>Join the Gourmet Club</h2>
+        <p>Subscribe for exclusive offers, recipes, and event invites!</p>
+        <form class="news-form" onsubmit="handleNewsletter(event)">
+            <input type="email" class="news-input" placeholder="Your Email Address" required>
+            <button type="submit" class="btn-dark">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Floating Cart Icon -->
+    <div class="floating-cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay-bg" id="overlayBg" onclick="toggleCart()"></div>
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <i class="fas fa-times close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalAmount">₹0</span>
+            </div>
+            <button class="btn-primary" style="width: 100%" onclick="checkout()">
+                Order via WhatsApp <i class="fab fa-whatsapp"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <i class="fas fa-times modal-close" onclick="closeModal()"></i>
+            <div class="modal-image" id="modalImg"></div>
+            <div class="modal-details">
+                <h2 id="modalTitle" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 0.5rem;"></h2>
+                <div id="modalAllergens"></div>
+                <p id="modalDesc" style="color: var(--text-light); margin: 1.5rem 0; flex: 1;"></p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span id="modalPrice" style="font-size: 1.8rem; font-weight: 800; color: var(--primary);"></span>
+                    <button id="modalAddBtn" class="btn-primary">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="padding: 5rem 5% 2rem; background: var(--bg-card); color: var(--text-dark); border-top: 1px solid var(--border);">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem;">
+            <!-- Brand Column -->
+            <div style="grid-column: span 1.5;">
+                <div class="logo" style="margin-bottom: 1.5rem;">
+                    <span class="logo-top" style="font-size: 0.9rem;">The Urban</span>
+                    <span class="logo-bottom" style="font-size: 2.2rem;">Tandoor</span>
+                </div>
+                <p style="opacity: 0.7; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                    Your favorite destination for authentic Indian, Tandoori, and Chinese delicacies in Mohali. We bring tradition to your doorstep.
+                </p>
+                <p style="font-weight: 700; color: var(--primary);">+91 82640 04125</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Quick Links</h4>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><a href="#hero" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Home</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#about" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">About Us</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#menu" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Explore Menu</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#reservations" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Book a Table</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Support</h4>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><a href="#contact" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Contact Us</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Delivery Area</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Privacy Policy</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#" style="text-decoration: none; color: var(--text-light); transition: var(--transition);">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+            <div>
+                <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Follow Us</h4>
+                <div style="display: flex; gap: 1.2rem; font-size: 1.5rem;">
+                    <a href="https://www.instagram.com/the_urban_tandoor_tdi?utm_source=qr&igsh=Z3o5Zm0zY2RzNnBl" target="_blank" style="color: var(--primary); transition: var(--transition);"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: var(--primary); transition: var(--transition);"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: var(--primary); transition: var(--transition);"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Footer -->
+        <div style="max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <p style="font-size: 0.85rem; opacity: 0.6;">&copy; 2024 The Urban Tandoor. All rights reserved.</p>
+            <div style="display: flex; gap: 1.5rem; font-size: 1.4rem; opacity: 0.8; color: var(--primary);">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-google-pay"></i>
+                <i class="fab fa-apple-pay"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 0.8rem 1.5rem; border-radius: 30px; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s; z-index: 4000; pointer-events: none;">Item added to cart!</div>
+
+    <script>
+        // --- Menu Data ---
+        const menuItems = [
+            // Tandoori Starters
+            { id: 1, category: 'Starters', type: 'veg', isSpecial: true, allergens: ['Dairy'], name: 'Paneer Tikka', price: 265, desc: 'Classic tandoori paneer tikka. (Half: ₹155)', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80' },
+            { id: 2, category: 'Starters', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Paneer Malai Tikka', price: 275, desc: 'Creamy and mild paneer tikka. (Half: ₹165)', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80' },
+            { id: 3, category: 'Starters', type: 'veg', isSpecial: false, allergens: ['None'], name: 'Mushroom Tikka', price: 265, desc: 'Juicy mushrooms marinated in spices. (Half: ₹155)', img: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=500&q=80' },
+            { id: 4, category: 'Starters', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Afgani Chaap', price: 220, desc: 'Rich and creamy soya chaap. (Half: ₹145)', img: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80' },
+            
+            // Chinese Starters
+            { id: 5, category: 'Starters', type: 'veg', isSpecial: false, allergens: ['Soy'], name: 'Veg Manchurian', price: 200, desc: 'Deep fried veg balls in spicy gravy/dry. (Half: ₹120)', img: 'https://images.unsplash.com/photo-1637505020509-74b8bb224427?auto=format&fit=crop&w=800&q=80' },
+            { id: 6, category: 'Starters', type: 'veg', isSpecial: true, allergens: ['None'], name: 'Honey Chilli Potato', price: 210, desc: 'Crispy potatoes tossed in honey and chilli sauce. (Half: ₹130)', img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80' },
+            
+            // Main Course
+            { id: 8, category: 'Main Course', type: 'veg', isSpecial: true, allergens: ['Dairy'], name: 'Dal Makhani', price: 275, desc: 'Black lentils slow cooked overnight. (Half: ₹175)', img: 'https://images.unsplash.com/photo-1626776876729-babd0fca337b?auto=format&fit=crop&w=800&q=80' },
+            { id: 9, category: 'Main Course', type: 'veg', isSpecial: false, allergens: ['None'], name: 'Yellow Dal', price: 200, desc: 'Home-style yellow lentil tadka. (Half: ₹120)', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80' },
+            { id: 10, category: 'Main Course', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Paneer Butter Masala', price: 265, desc: 'Cottage cheese in rich buttery tomato gravy. (Half: ₹155)', img: 'https://images.unsplash.com/photo-1603894584216-785342bc194b?auto=format&fit=crop&w=800&q=80' },
+            { id: 11, category: 'Main Course', type: 'veg', isSpecial: true, allergens: ['Dairy'], name: 'Malai Kofta', price: 265, desc: 'Fried kofta balls in a rich, creamy orange-red gravy. (Half: ₹155)', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80' },
+            { id: 12, category: 'Main Course', type: 'veg', isSpecial: false, allergens: ['None'], name: 'Mix Veg', price: 285, desc: 'Seasonal vegetables cooked in Indian spices. (Half: ₹185)', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80' },
+            { id: 13, category: 'Main Course', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Shahi Paneer', price: 275, desc: 'Paneer cooked in a rich, sweet cashew gravy. (Half: ₹165)', img: 'https://images.unsplash.com/photo-1603894584216-785342bc194b?auto=format&fit=crop&w=500&q=80' },
+            
+            // Breads
+            { id: 14, category: 'Breads', type: 'veg', isSpecial: false, allergens: ['Gluten'], name: 'Butter Naan', price: 55, desc: 'Leavened bread with a generous spread of butter.', img: 'https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=500&q=80' },
+            { id: 15, category: 'Breads', type: 'veg', isSpecial: false, allergens: ['Gluten'], name: 'Garlic Naan', price: 65, desc: 'Naan topped with minced garlic and herbs.', img: 'https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=500&q=80' },
+            { id: 16, category: 'Breads', type: 'veg', isSpecial: false, allergens: ['Gluten'], name: 'Aloo Paratha', price: 45, desc: 'Whole wheat bread stuffed with spicy potato.', img: 'https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=500&q=80' },
+            
+            // Rice & Biryani
+            { id: 17, category: 'Rice & Biryani', type: 'veg', isSpecial: false, allergens: ['None'], name: 'Jeera Rice', price: 100, desc: 'Basmati rice tempered with cumin seeds.', img: 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?auto=format&fit=crop&w=500&q=80' },
+            { id: 18, category: 'Rice & Biryani', type: 'veg', isSpecial: true, allergens: ['None'], name: 'Veg Biryani', price: 120, desc: 'Aromatic rice cooked with fresh vegetables.', img: 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?auto=format&fit=crop&w=500&q=80' },
+            
+            // Thali
+            { id: 19, category: 'Thali', type: 'veg', isSpecial: true, allergens: ['Dairy'], name: 'Deluxe Thali', price: 200, desc: 'Paneer Dish + Dal + Mix Veg + Rice + Raita + 4 Roti + Salad.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=80' },
+            { id: 20, category: 'Thali', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Executive Thali', price: 110, desc: 'Dal + Sabji + Rice + Raita + 2 Roti + Salad.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=80' },
+            
+            // Beverages
+            { id: 21, category: 'Beverages', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Mango Lassi', price: 65, desc: 'Sweet, chilled yogurt-based mango drink.', img: 'https://images.unsplash.com/photo-1517433662319-4670984857ef?auto=format&fit=crop&w=500&q=80' },
+            { id: 22, category: 'Beverages', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Oreo Shake', price: 90, desc: 'Creamy shake with crushed Oreo cookies.', img: 'https://images.unsplash.com/photo-1517433662319-4670984857ef?auto=format&fit=crop&w=500&q=80' },
+            { id: 23, category: 'Beverages', type: 'veg', isSpecial: false, allergens: ['None'], name: 'Mint Mojito', price: 65, desc: 'Refreshing lime and mint cooler.', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80' },
+            { id: 24, category: 'Beverages', type: 'veg', isSpecial: false, allergens: ['Dairy'], name: 'Hazelnut Frappe', price: 145, desc: 'Cold coffee with a rich hazelnut twist.', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('restaurantCart')) || [];
+        let currentCategory = 'all';
+
+        // --- Core Functions ---
+        function init() {
+            renderMenu('all');
+            updateCartUI();
+        }
+
+        function renderMenu(category, searchTerm = '') {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            
+            let filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+            
+            if (searchTerm) {
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                    item.desc.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #888;">No items found. Try a different search!</div>';
+                return;
+            }
+
+            filtered.forEach(item => {
+                const dietClass = item.type === 'veg' ? 'veg' : 'non-veg';
+                const specialBadge = item.isSpecial ? `<div class="special-badge">CHEF'S SPECIAL</div>` : '';
+                
+                grid.innerHTML += `
+                    <div class="menu-item" onclick="openModal(${item.id})">
+                        <div class="dietary-tag" title="${item.type === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}">
+                            <div class="diet-icon ${dietClass}"></div>
+                        </div>
+                        ${specialBadge}
+                        <img src="${item.img}" alt="${item.name}" class="item-image">
+                        <div class="item-content">
+                            <div class="item-header">
+                                <h3 class="item-name">${item.name}</h3>
+                                <span class="item-price">₹${item.price}</span>
+                            </div>
+                            <p class="item-desc">${item.desc.substring(0, 75)}...</p>
+                            <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${item.id})">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMenu(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText === category || (category === 'all' && btn.innerText === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+            const searchTerm = document.getElementById('menuSearch').value;
+            renderMenu(category, searchTerm);
+        }
+
+        function handleSearch() {
+            const searchTerm = document.getElementById('menuSearch').value;
+            renderMenu(currentCategory, searchTerm);
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(i => i.id === id);
+            if (existing) { existing.quantity += 1; } 
+            else { cart.push({ ...item, quantity: 1 }); }
+            saveAndUpdate();
+            showToast(`Added ${item.name} to cart!`);
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(i => i.id === id);
+            item.quantity += change;
+            if (item.quantity <= 0) { cart = cart.filter(i => i.id !== id); }
+            saveAndUpdate();
+        }
+
+        function saveAndUpdate() {
+            localStorage.setItem('restaurantCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotalAmount');
+            const badge = document.getElementById('cartBadge');
+            list.innerHTML = '';
+            let total = 0, count = 0;
+            if (cart.length === 0) { list.innerHTML = '<p style="text-align:center; margin-top:2rem; color:#888;">Your cart is empty.</p>'; }
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}" class="cart-item-img">
+                        <div style="flex:1">
+                            <div style="font-weight:600; color:var(--text-dark)">${item.name}</div>
+                            <div style="color:var(--primary); font-weight:700">₹${item.price} x ${item.quantity}</div>
+                            <div style="display:flex; align-items:center; gap:0.8rem; margin-top:0.5rem">
+                                <button onclick="updateQuantity(${item.id}, -1)" style="width:24px; height:24px; border-radius:50%; border:1px solid #ddd; cursor:pointer">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" style="width:24px; height:24px; border-radius:50%; border:1px solid #ddd; cursor:pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            totalEl.innerText = `₹${total}`;
+            badge.innerText = count;
+        }
+
+        function checkout() {
+            if (cart.length === 0) { alert("Your cart is empty!"); return; }
+            let total = 0, message = "*New Order from Spice & Sizzle*\n---\n";
+            cart.forEach(item => {
+                let sub = item.price * item.quantity; total += sub;
+                message += `• ${item.name} (x${item.quantity}) - ₹${sub}\n`;
+            });
+            message += `---\n*Total: ₹${total}*\n\n*Customer Address:*\n[Enter Address Here]\n\n*Restaurant:* The Urban Tandoor, Mohali\n_Order will be delivered from Booth N. 26, Tdi City_`;
+            window.open(`https://wa.me/918264004125?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('active');
+            document.getElementById('overlayBg').classList.toggle('active');
+        }
+
+        function toggleMobileNav() {
+            const nav = document.getElementById('navLinks');
+            if(window.innerWidth <= 768) { nav.classList.toggle('active'); }
+        }
+
+        window.onscroll = function() {
+            const btn = document.getElementById('backToTop');
+            if (document.documentElement.scrollTop > 500) { btn.classList.add('active'); } 
+            else { btn.classList.remove('active'); }
+        };
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function toggleTheme() {
+            const body = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme'); icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark'); icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+
+        function openModal(id) {
+            const item = menuItems.find(i => i.id === id);
+            document.getElementById('modalTitle').innerText = item.name;
+            document.getElementById('modalDesc').innerText = item.desc;
+            document.getElementById('modalPrice').innerText = `₹${item.price}`;
+            document.getElementById('modalImg').style.backgroundImage = `url('${item.img}')`;
+            const allergenEl = document.getElementById('modalAllergens');
+            allergenEl.innerHTML = '';
+            item.allergens.forEach(a => { allergenEl.innerHTML += `<span class="allergen-tag">${a}</span>`; });
+            document.getElementById('modalAddBtn').onclick = () => { addToCart(item.id); closeModal(); };
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.innerText = msg; t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 2500);
+        }
+
+        function handleReservation(e) { e.preventDefault(); showToast("Reservation Sent! We'll call you soon."); e.target.reset(); }
+        function handleNewsletter(e) { e.preventDefault(); showToast("Welcome to the Gourmet Club!"); e.target.reset(); }
+
+        init();
+    </script>
+</body>
+</html>
